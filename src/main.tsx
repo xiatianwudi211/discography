@@ -239,6 +239,10 @@ interface PreviewEntry { file: string; url: string }
 const lookupCache = new Map<string, Promise<Map<number, string>>>();
 let previewManifest: Promise<Map<number, PreviewEntry>> | null = null;
 const previewBase = () => import.meta.env.BASE_URL;
+// Vite rewrites asset URLs in index.html and CSS, but not string literals inside JSX. The site is
+// served from /discography/ on GitHub Pages, so a leading "/" would point at the domain root and
+// 404. Resolve every JSX asset against the current document instead (works with hash routes too).
+const assetUrl = (path: string) => new URL(`${import.meta.env.BASE_URL}${path}`, window.location.href).href;
 
 // Combines the caller's abort signal with a hard timeout, without relying on AbortSignal.any.
 function timedSignal(signal: AbortSignal, ms: number) {
@@ -1349,7 +1353,7 @@ onCleanup(() => disposeAscii?.());
           onWheel={introWheel} onPointerDown={introPointerDown} onPointerMove={introPointerMove}
           onPointerUp={introPointerUp} onPointerCancel={introPointerUp}>
           <TearTicket
-            image="/albums/detox/cover.avif"
+            image={assetUrl('albums/detox/cover.avif')}
             imageAlt="ONE OK ROCK DETOX 专辑封面"
             stub={<div class="ticket-stub"><strong>撕开票根</strong><span>进入唱片目录</span><small>No. 284619</small></div>}
             orientation="horizontal"
@@ -1381,7 +1385,7 @@ onCleanup(() => disposeAscii?.());
             ariaLabel="撕开票根进入唱片目录"
           >
             <div class="ticket-copy">
-              <img src="/oor-logo.png" alt="ONE OK ROCK" draggable="false" />
+              <img src={assetUrl('oor-logo.png')} alt="ONE OK ROCK" draggable="false" />
               <span>撕开票根，进入唱片目录</span>
             </div>
           </TearTicket>
@@ -1392,7 +1396,7 @@ onCleanup(() => disposeAscii?.());
         <section class="title-stage" aria-label="ONE OK ROCK"
           onWheel={titleWheel} onPointerDown={titlePointerDown} onPointerMove={titlePointerMove}
           onPointerUp={titlePointerUp} onPointerCancel={titlePointerUp}>
-          <div class="title-mark"><img src="/oor-logo.png" alt="ONE OK ROCK" draggable="false" /></div>
+          <div class="title-mark"><img src={assetUrl('oor-logo.png')} alt="ONE OK ROCK" draggable="false" /></div>
         </section>
       </Show>
       <div class="stage" classList={{ 'is-hidden': !revealed() || aboutOpen(), 'has-bubble': canBubble }} ref={stage} role="region" aria-label="交互式专辑画廊" {...cursor.surface} />
