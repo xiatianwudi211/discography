@@ -1,0 +1,276 @@
+/* The page's three typefaces, served from here (public/fonts; see its README) instead of Google
+   Fonts: no stylesheet round trip and no two extra connections before the type can show, and
+   index.html preloads the files. DM Sans is one variable file for both weights in use. */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/dm-sans.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/dm-mono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); }
+
+/* The collection's theme (collection.json) sets these; the values here only show before it loads. */
+/* The screen's safe areas (a phone's notch and home indicator): the page runs under the browser's
+   bars (viewport-fit=cover, index.html), so Safari's take the page's colour, and the controls
+   keep clear of them. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); }
+:root { --bg: #050817; --bg-center: #111d4d; --bg-edge: #02030a; --ink: #f8f3e6; font-family: 'DM Sans', Arial, sans-serif; color: var(--ink); font-synthesis: none; }
+/* The two bars match: the caption (artist and year over the title, in the bottom bar) sets the
+   height of both, and the masthead is a band of that height at the same inset from the top, with
+   the wordmark centred in it, so the wordmark's centre is as far from the top as the caption's is
+   from the bottom. The caption's height is its padding (4 px above and below), the eyebrow's line
+   (1.1), the title's margin (2 px) and the title's line (1.05); keep these in step with .album-name,
+   .eyebrow and .album-title. Set per breakpoint. */
+:root { --bar-inset: 39px; --wordmark-size: 34px; --eyebrow-size: 16px; --title-size: 34px; --caption-height: calc(8px + var(--eyebrow-size) * 1.1 + 2px + var(--title-size) * 1.05); --masthead-top: calc(var(--bar-inset) + (var(--caption-height) - var(--wordmark-size)) / 2); }
+/* One background for every page, on the document itself: switching views fades only the content, so
+   the page never shows a different colour underneath. */
+html { background: radial-gradient(circle at 48% 38%, var(--bg-center) 0, var(--bg) 68%, var(--bg-edge) 100%) fixed var(--bg); }
+/* The blue-gold ASCII field is one fixed layer for the whole site: every view shares it, so nothing
+   flashes a different colour as the intro, gallery, about page or player comes and goes. */
+.site-background { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 48% 38%, var(--bg-center), var(--bg) 72%, var(--bg-edge)); }
+/* A light scrim at the top and bottom only: the gold glyphs stay vivid in the middle, while the
+   masthead, corner button and album caption keep their contrast. */
+.site-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(2,3,12,.55), transparent 18%, transparent 74%, rgba(2,3,12,.62)); }
+.site-ascii { position: absolute; inset: 0; }
+/* The ONE OK ROCK title lives only between the torn ticket and the catalog: the original
+   wordmark printed in molten gold over the shared blue-gold field. Gone once the gallery shows. */
+.title-stage { position: fixed; inset: 0; z-index: 19; display: grid; place-items: center; overflow: hidden; touch-action: none; background: transparent; color: #f8f3e6; animation: intro-in .8s ease both; }
+.title-mark { width: min(900px, 86vw); transform: translateY(var(--intro-lift, 0px)); transition: transform .18s ease-out; }
+.title-mark img { display: block; width: 100%; height: auto; filter: invert(1) sepia(1) saturate(2.4) hue-rotate(2deg) brightness(1.35) drop-shadow(0 12px 44px rgba(0,0,0,.4)); mix-blend-mode: screen; pointer-events: none; -webkit-user-drag: none; }
+@media (max-width: 640px) { .title-mark { width: 92vw; } }
+@media (prefers-reduced-motion: reduce) { .title-stage { animation: none; } .title-mark { transition: none; } }
+/* On phones the browser paints its bars in the page's colour: the theme-color meta tag on Android
+   and iOS before 26, the root background colour on iOS 26 (with viewport-fit=cover, index.html).
+   Both are the flat page tone, so there the vignette fades to it before the edges, and a bar
+   continues the page instead of meeting its darker corner. */
+@media (hover: none) and (pointer: coarse) {
+  html { background-image: radial-gradient(circle at 48% 38%, var(--bg-center) 0, var(--bg) 62%, var(--bg) 100%); }
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; width: 100%; min-height: 100%; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.app-shell { position: relative; min-height: 100svh; overflow: hidden; }
+/* First-visit cover: a tear-off ticket over the shared ASCII field. Tearing the stub is the only
+   way in, so the gallery's own bars stay behind it until the ticket is used. */
+.intro { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden; background: transparent; color: #f8f3e6; animation: intro-in .65s ease both; }
+.gradient-ascii-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+:root.has-intro .masthead, :root.has-intro .corner-button, :root.has-intro .bottom-bar,
+:root.has-intro .about, :root.has-intro .transport, :root.has-intro .bubble,
+:root.has-intro .bubble-copy { opacity: 0 !important; visibility: hidden !important; }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+/* The OOR mark appears only here, on the ticket: never as a watermark behind the gallery/player. */
+.ticket-copy { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 0 8px 0 24px; text-align: center; }
+.ticket-copy img { width: min(180px, 62%); height: auto; filter: invert(1) sepia(1) saturate(2.4) hue-rotate(2deg) brightness(1.25); opacity: .92; mix-blend-mode: screen; pointer-events: none; -webkit-user-drag: none; }
+.ticket-copy span { margin-top: 10px; font: 400 11px/1.4 'DM Sans', sans-serif; letter-spacing: .08em; color: rgba(248,243,230,.7); }
+.ticket-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; text-align: center; }
+.ticket-stub strong { font: 500 16px/1.2 'DM Sans', sans-serif; letter-spacing: .04em; }
+.ticket-stub span { font: 400 11px/1.3 'DM Sans', sans-serif; color: rgba(248,243,230,.72); }
+.ticket-stub small { margin-top: 4px; font: 400 10px/1 'DM Mono', monospace; letter-spacing: .06em; color: rgba(248,243,230,.45); }
+@media (max-width: 640px) { .ticket-copy img { width: 72%; } .ticket-copy span { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .intro { animation: none; } }
+.load-error { margin: 0; padding: 42px; font: 500 12px 'DM Mono', monospace; }
+/* The grain lies over the whole document, like the background, so neither fades when views switch.
+   Light (15%; at 24% it read as a matte haze over everything). */
+body::before { content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .15; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+.stage { position: absolute; inset: 0; cursor: grab; touch-action: none; -webkit-touch-callout: none; }
+/* Nothing on the page is to select but the about page's text: a long touch on a phone would
+   otherwise open the selection instead of turning the case (scene.ts, holdFlip). */
+body { -webkit-user-select: none; user-select: none; }
+/* No double-tap zoom on the controls (pinch zoom and panning stay). */
+body { touch-action: manipulation; }
+.about { -webkit-user-select: text; user-select: text; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage { transition: opacity .7s ease; }
+.stage.is-hidden { opacity: 0; }
+.bottom-bar { position: absolute; left: calc(42px + var(--safe-left)); right: calc(42px + var(--safe-right)); bottom: calc(var(--bar-inset) + var(--safe-bottom)); z-index: 3; display: flex; justify-content: center; pointer-events: none; text-align: center; }
+/* The caption leaves room for the arrows on either side. */
+.album-caption { max-width: min(760px, calc(100vw - 220px)); transition: opacity .22s ease; }
+/* The side controls are centred on the caption (artist line and title); the arrow glyph sits low in
+   its line, so the arrows go 2 px higher (measured; not at the landscape size). */
+.album-arrow { position: absolute; top: 50%; translate: 0 calc(-50% - 2px); display: block; padding: 4px 10px; border: 0; background: none; color: var(--ink); font: 400 20px/1 'DM Sans', sans-serif; pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.album-arrow.is-prev { left: -9px; }
+.album-arrow.is-next { right: -9px; }
+/* Arrows and case actions hand over in turn: the outgoing pair fades out, then the other fades in
+   (visible at once, so it can take focus; only the fade waits). */
+.album-arrow.is-shown { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s; }
+.album-arrow.is-shown:disabled { opacity: .25; }
+/* Booklet and Listen (a case is open) and the store links (in the player: Apple and Spotify left,
+   Buy the CD right) take the arrows' places, in the corner buttons' italic. */
+.case-action { position: absolute; top: 50%; translate: 0 -50%; padding: 4px 10px; border: 0; background: none; color: var(--ink); font: italic 400 18px/1.1 'Instrument Serif', Georgia, serif; pointer-events: auto; white-space: nowrap; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.case-action.is-left, .store-links.is-left { left: -10px; }
+.case-action.is-right { right: -10px; }
+/* Two links side by side where one control goes: the group takes the place, the links sit in it. */
+.store-links { position: absolute; top: 50%; translate: 0 -50%; display: flex; gap: 4px; pointer-events: none; }
+.store-links .case-action { position: static; translate: none; }
+.case-action.is-shown { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s; }
+/* The store links come with the transport row once the disc has landed, and fade in as it does:
+   by then the pair before them is long gone, so they don't wait for it. */
+.store-link.is-shown { transition: opacity .5s ease, visibility 0s; }
+.album-caption.is-switching { opacity: 0; }
+/* The caption opens the album on the row, and only names it in the other views: disabled there, it
+   still takes clicks (doing nothing), so a click on the title of an open case isn't a click beside
+   the case, which would close it. Over it the bubble shrinks to the plain dot, as over the plain
+   wordmark. */
+.album-name { display: block; max-width: 100%; margin: 0 auto; padding: 4px 10px; border: 0; background: none; color: var(--ink); font: inherit; text-align: center; pointer-events: auto; }
+.album-name:disabled { cursor: default; }
+.album-name .eyebrow, .album-title { display: block; }
+/* Keyboard focus, the same on every control: a 1 px ink ring 4 px outside a 4 × 10 px padding round
+   the content. Controls carry that padding, cancelled by negative margins or offsets so nothing
+   moves. */
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+/* Codrops sketch 013: a two-circle goo cursor. The whole page hides the system pointer on a fine
+   mouse, so the same cursor also follows over the tear ticket and the big title. */
+html.has-filter-cursor, html.has-filter-cursor * { cursor: none !important; }
+.cursor-goo-defs { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.cursor-goo { position: fixed; left: 0; top: 0; z-index: 5; width: 240px; height: 240px; margin: -120px 0 0 -120px; pointer-events: none; filter: url(#cursor-goo); opacity: 0; transition: opacity .35s ease; will-change: transform; }
+.cursor-goo.is-shown { opacity: 1; }
+.cursor-goo__dot, .cursor-goo__trail { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+/* A lighter wash: powder blue and champagne gold instead of the saturated royal blue / amber.
+   Lower centre alpha and softer glows keep the pair airy over the dark ASCII field. */
+.cursor-goo__dot { width: 36px; height: 36px; margin: -18px 0 0 -18px; background: radial-gradient(circle at 50% 50%, rgba(224,235,255,.72) 0%, rgba(158,190,255,.52) 32%, rgba(126,166,246,.20) 60%, rgba(126,166,246,0) 80%); box-shadow: 0 0 26px rgba(158,190,255,.20); transition: width .4s cubic-bezier(.32,.72,0,1), height .4s cubic-bezier(.32,.72,0,1), margin .4s cubic-bezier(.32,.72,0,1); }
+.cursor-goo__trail { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: radial-gradient(circle at 50% 50%, rgba(255,247,222,.70) 0%, rgba(255,227,158,.50) 36%, rgba(246,226,138,.19) 63%, rgba(246,226,138,0) 82%); box-shadow: 0 0 30px rgba(255,227,158,.17); transition: width .4s cubic-bezier(.32,.72,0,1), height .4s cubic-bezier(.32,.72,0,1), margin .4s cubic-bezier(.32,.72,0,1); will-change: transform; }
+/* An even paler gold cross-fades in over interactive elements. */
+.cursor-goo__dot::after, .cursor-goo__trail::after { content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity .4s ease; }
+.cursor-goo__dot::after { background: radial-gradient(circle at 50% 50%, rgba(255,250,232,.70) 0%, rgba(255,231,168,.48) 36%, rgba(255,231,168,.17) 62%, rgba(255,231,168,0) 82%); }
+.cursor-goo__trail::after { background: radial-gradient(circle at 50% 50%, rgba(255,250,232,.66) 0%, rgba(242,218,152,.44) 38%, rgba(242,218,152,.15) 64%, rgba(242,218,152,0) 82%); }
+.cursor-goo.is-over .cursor-goo__dot::after, .cursor-goo.is-over .cursor-goo__trail::after { opacity: 1; }
+.cursor-goo.is-over .cursor-goo__dot { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.cursor-goo.is-over .cursor-goo__trail { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+.cursor-goo.is-pressed .cursor-goo__dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.cursor-goo.is-pressed .cursor-goo__trail { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+/* Over the player's own buttons the pair stays a faint, feathered ring. */
+.cursor-goo.is-quiet .cursor-goo__dot { background: radial-gradient(circle at 50% 50%, rgba(255,231,168,0) 42%, rgba(255,231,168,.36) 62%, rgba(255,231,168,0) 80%); box-shadow: none; }
+.cursor-goo.is-quiet .cursor-goo__trail { background: radial-gradient(circle at 50% 50%, rgba(158,190,255,.15) 0%, rgba(158,190,255,0) 74%); box-shadow: none; }
+.cursor-goo.is-quiet .cursor-goo__dot::after, .cursor-goo.is-quiet .cursor-goo__trail::after { opacity: 0; }
+
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; padding: 6px 11px 7px; border: 1px solid rgba(255,184,28,.34); border-radius: 999px; background: rgba(3,6,20,.86); backdrop-filter: blur(6px); color: #f8f3e6; font: 500 12px 'DM Sans', sans-serif; letter-spacing: .01em; white-space: nowrap; opacity: 0; transform: translate3d(var(--x, -999px), var(--y, -999px), 0) translate(16px, 16px); transition: opacity .22s ease; }
+.cursor-tag.is-shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cursor-goo__dot, .cursor-goo__trail, .cursor-goo__dot::after, .cursor-goo__trail::after, .cursor-goo, .cursor-tag { transition: none; } }
+/* The ASCII field can put gold glyphs directly behind the UI: a soft dark halo keeps every label
+   readable without adding opaque bars over the background. */
+.masthead, .corner-button, .bottom-bar, .transport { text-shadow: 0 1px 10px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.75); }
+.masthead { position: absolute; left: 50%; top: calc(var(--masthead-top) + var(--safe-top)); z-index: 3; translate: -50% 0; color: var(--ink); pointer-events: none; white-space: nowrap; transition: opacity .6s ease .3s; }
+.masthead.is-hidden { opacity: 0; }
+.wordmark { display: block; font: italic 400 var(--wordmark-size)/1 'Instrument Serif', Georgia, serif; translate: 0 -2px; color: inherit; text-decoration: none; }
+/* Only a link while it does something (an open case, the player, the booklet). */
+a.wordmark { pointer-events: auto; }
+/* Back is centred on the masthead: the middle of its capitals (cap top to baseline) matches the
+   wordmark's, measured from screenshots (the offsets from the masthead's top, here and per
+   breakpoint). Matching whole ink centres, as first done, counted the wordmark's descenders
+   (g, p, y) and left them 3 to 4 px low. */
+.corner-button { position: absolute; left: calc(32px + var(--safe-left)); top: calc(var(--masthead-top) + .75px + var(--safe-top)); z-index: 4; display: flex; align-items: center; gap: 8px; padding: 4px 10px; border: 0; background: none; color: var(--ink); font: italic 400 18px/1.1 'Instrument Serif', Georgia, serif; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+/* Close or Eject; the old word fades out before the new one fades in, as the caption does. */
+.back-label { transition: opacity .2s ease; }
+.back-label.is-switching { opacity: 0; }
+/* Visible at once when shown (only the fade is delayed), so it can take focus straight away. */
+.corner-button.is-shown { opacity: 1; visibility: visible; transition-duration: .3s, 0s; transition-delay: .5s, 0s; }
+/* With the booklet reading on the left, its album introduction occupies the right half. */
+/* While the introduction is up the booklet reads on the left; turning a page hides the panel and
+   the booklet glides to the centre, so the two never overlap. */
+.booklet-info { position: fixed; z-index: 2; left: 54%; top: 50%; translate: 0 -50%; width: min(24vw, 320px); max-height: 76vh; display: flex; flex-direction: column; align-items: flex-start; padding: 26px 30px; border: 1px solid rgba(248,243,230,.12); border-radius: 14px; background: rgba(3,6,20,.78); backdrop-filter: blur(10px); pointer-events: auto; overflow-y: auto; scrollbar-width: thin; color: var(--ink); text-shadow: 0 2px 18px rgba(2,3,10,.85); animation: booklet-info-in .7s ease backwards; transition: opacity .3s ease, visibility .3s ease; }
+/* Turn a page and the introduction steps aside, leaving the booklet to itself. */
+.booklet-info.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.booklet-info-kicker { font: 400 11px/1 'DM Sans', sans-serif; letter-spacing: .34em; color: color-mix(in srgb, var(--ink) 62%, var(--bg)); }
+.booklet-info-year { margin-top: 26px; font: italic 400 20px/1 'Instrument Serif', Georgia, serif; color: color-mix(in srgb, var(--ink) 76%, var(--bg)); }
+.booklet-info-title { margin: 8px 0 0; font: 400 clamp(28px, 2.9vw, 44px)/1.05 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+.booklet-info-rule { display: block; width: 64px; height: 1px; margin: 26px 0 20px; background: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+.booklet-info-desc { margin: 0; font: 400 15px/1.7 'DM Sans', sans-serif; color: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+.booklet-info-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 4px; font: 400 11px/1.5 'DM Sans', sans-serif; letter-spacing: .08em; color: color-mix(in srgb, var(--ink) 66%, var(--bg)); }
+.booklet-info-meta span + span::before { content: '·'; margin-right: 14px; opacity: .5; }
+.booklet-info-tracks { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(248,243,230,.1); }
+.booklet-info-label { font: 400 10px/1 'DM Sans', sans-serif; letter-spacing: .3em; color: color-mix(in srgb, var(--ink) 58%, var(--bg)); }
+.booklet-info-tracks ol { margin: 12px 0 0; padding: 0; list-style: none; }
+.booklet-info-tracks li { display: flex; gap: 12px; padding: 5px 0; font: 400 13px/1.45 'DM Sans', sans-serif; color: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+.booklet-info-tracks li span { font: 400 11px/1.8 'DM Sans', sans-serif; color: color-mix(in srgb, var(--ink) 50%, var(--bg)); }
+.booklet-info-foot { margin-top: 18px; font: 400 11px/1.5 'DM Sans', sans-serif; color: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+@keyframes booklet-info-in { from { opacity: 0; translate: 0 calc(-50% + 14px); } to { opacity: 1; translate: 0 -50%; } }
+@media (max-width: 900px) { .booklet-info { left: auto; right: calc(20px + var(--safe-right)); width: min(34vw, 280px); padding: 20px 22px; } }
+@media (max-width: 650px) { .booklet-info { left: auto; right: calc(14px + var(--safe-right)); top: auto; bottom: calc(120px + var(--safe-bottom)); translate: 0 0; width: min(54vw, 250px); max-height: calc(100vh - 190px); padding: 16px 18px; } .booklet-info-year { margin-top: 12px; } .booklet-info-rule { margin: 14px 0 10px; } .booklet-info-title { font-size: clamp(24px, 6vw, 34px); } .booklet-info-desc { font-size: 13px; } .booklet-info-tracks li { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .booklet-info { animation: none; } }
+.eyebrow { font: italic 400 var(--eyebrow-size)/1.1 'Instrument Serif', Georgia, serif; color: color-mix(in srgb, var(--ink) 72%, var(--bg)); }
+.eyebrow-separator { padding: 0 5px; color: color-mix(in srgb, var(--ink) 35%, var(--bg)); }
+h1, .album-title { margin: 2px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: var(--title-size); letter-spacing: -.005em; line-height: 1.05; }
+.bottom-bar { transition: opacity .6s ease .3s, visibility .6s ease .3s; }
+.bottom-bar.is-hidden { opacity: 0; visibility: hidden; }
+/* During a jump the controls go with the view, and come back with the intro. */
+.bottom-bar.is-leaving { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.preloader { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; pointer-events: none; transition: opacity .5s ease, visibility .5s ease; }
+.preloader.is-done { opacity: 0; visibility: hidden; }
+/* The ring: a faint hairline rail and the ink arc over it, drawn from the top clockwise (the SVG is
+   turned a quarter back); the stroke is 1.3 of the 100 viewBox units, one CSS pixel at 78 px. */
+.preloader-ring { position: relative; display: grid; place-items: center; width: 78px; height: 78px; }
+.preloader-dial { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.preloader-rail, .preloader-arc { fill: none; stroke-width: 1.3; }
+.preloader-rail { stroke: color-mix(in srgb, var(--ink) 15%, var(--bg)); }
+.preloader-arc { stroke: var(--ink); stroke-dasharray: 100; }
+/* Tabular figures, so the count doesn't shift as it changes. */
+.preloader-count { font: italic 400 21px/1 'Instrument Serif', Georgia, serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Player view: the transport row centred just under the player (the page sets its top from the
+   scene): the player's four buttons again, with its symbols in ink, 60% see-through. A press pushes the symbol in and lets it spring back, as on the
+   player. The row fades in once the disc has landed (the scene's `seated`) and out as it leaves. */
+/* Its top is the player's lowest edge (set from the scene); the margin is the gap under the player. */
+.transport { position: absolute; left: 50%; top: 70%; margin-top: 20px; z-index: 3; display: grid; justify-items: center; gap: 6px; translate: -50% 0; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.transport.is-shown { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+/* The buttons touch (their spacing is padding), so the pointer goes straight from one to the next
+   and the bubble never drops between them. The row is one see-through layer (40%), not each button
+   fading on its own, which left half-faded symbols round the dot on a quick sweep; the dot's beige
+   copy lies outside it. With a keyboard focus ring on a button the row shows in full. */
+.transport-buttons { display: flex; align-items: center; opacity: .4; transition: opacity .2s ease; }
+.transport-buttons:has(:focus-visible) { opacity: 1; }
+.transport-buttons:has(:disabled) { opacity: .15; }
+.transport-button { display: grid; place-items: center; padding: 8px 15px; border: 0; background: none; color: var(--ink); }
+.transport-button svg { width: 13px; height: 13px; fill: currentColor; transition: scale .22s cubic-bezier(.22,1,.36,1); }
+.transport-button.is-pressed svg { scale: .7; transition-duration: .07s; }
+.transport-track { display: none; transition: opacity .2s ease; }
+.transport-track.is-switching { opacity: 0; }
+.transport-note { margin: 0; font: italic 400 15px/1.3 'Instrument Serif', Georgia, serif; color: color-mix(in srgb, var(--ink) 60%, var(--bg)); }
+@media (max-width: 650px) {
+  :root { --bar-inset: 24px; --wordmark-size: 24px; --eyebrow-size: 14px; --title-size: 28px; }
+  .bottom-bar { left: calc(20px + var(--safe-left)); right: calc(20px + var(--safe-right)); }
+  /* No room beside a long title on phones: the side controls sit a row above the caption. */
+  .case-action, .store-links { top: auto; bottom: calc(100% + 12px); translate: none; }
+  /* Big enough for a fingertip (about 51 × 45 px each). */
+  .transport-button { padding: 14px 17px; }
+  .transport-button svg { width: 17px; height: 17px; }
+  .about { padding-top: calc(var(--masthead-top) + var(--wordmark-size) + 30px + var(--safe-top)); padding-left: calc(22px + var(--safe-left)); padding-right: calc(22px + var(--safe-right)); }
+  .about-body { font-size: 17px; }
+  .about-credit { margin-top: 32px; padding-bottom: 24px; font-size: 11px; }
+  /* Links at 16 px (18 on desktop); Back and GitHub 1.1 px lower, which keeps the middle of their
+     box, and so of their capitals, level with the wordmark's as measured at 18 px. */
+  .corner-button, .case-action { font-size: 16px; }
+  .corner-button { left: calc(10px + var(--safe-left)); top: calc(var(--masthead-top) - 2.65px + var(--safe-top)); }
+  .album-caption { max-width: calc(100vw - 120px); }
+}
+/* Phones, either way up: the track under the buttons, one line, cut short with an ellipsis. */
+@media (max-width: 650px), (max-height: 500px) and (orientation: landscape) {
+  .transport-track { display: flex; gap: 10px; align-items: baseline; justify-content: center; max-width: calc(100vw - 80px); min-height: 1.3em; margin: 0; font: 400 14px/1.3 'DM Sans', sans-serif; color: color-mix(in srgb, var(--ink) 70%, var(--bg)); white-space: nowrap; }
+  .transport-track-number { font: 400 11px/1 'DM Mono', monospace; color: color-mix(in srgb, var(--ink) 50%, var(--bg)); }
+  .transport-track-title { overflow: hidden; text-overflow: ellipsis; }
+}
+/* Short landscape screens (a phone turned sideways): the type round the graphics smaller and closer
+   to the edges, so the cases and the player get the height (the scene sizes them for it too). */
+/* The bars don't match here: with the wordmark centred on the caption's height the top bar would
+   take 14 px more of a short screen, and the scene already evens the gaps round the picture by
+   raising it (rowRaiseShort, openRaiseShort). */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --bar-inset: 14px; --wordmark-size: 22px; --eyebrow-size: 13px; --title-size: 24px; --masthead-top: 14px; }
+  /* Taller than the screen here, so it scrolls: the text fades out under the top bar. */
+  .about { padding-top: calc(52px + var(--safe-top)); mask-image: linear-gradient(to bottom, transparent 36px, #000 52px); }
+  .about-body { font-size: 15px; line-height: 1.4; }
+  .about-credit { margin-top: 24px; padding-bottom: 14px; }
+  /* The player sits lower here (playerRaiseShort) and the row closer under it, at the same height. */
+  .transport { margin-top: 12px; }
+  .corner-button { font-size: 15px; }
+  .corner-button { left: calc(16px + var(--safe-left)); top: calc(var(--masthead-top) - 4px + var(--safe-top)); }
+  .bottom-bar { left: calc(26px + var(--safe-left)); right: calc(26px + var(--safe-right)); }
+  .case-action { font-size: 15px; }
+  .album-arrow { font-size: 17px; translate: 0 -50%; }
+}
+/* Phones play the motion whatever the setting says (scene.ts, prefersReducedMotion). */
+@media (prefers-reduced-motion: reduce) and (min-width: 651px) { .stage, .masthead, .corner-button, .bottom-bar, .album-caption, .bubble-body, .bubble-label, .bubble-tag, .album-arrow, .case-action, .transport, .transport-track, .preloader, .back-label, .about { transition: none; } }
+
+/* The like pill floats over the in-scene turntable in the top-right, clear of the masthead and the
+   Back button. It appears once the disc has landed and takes clicks only on itself. */
+.vinyl-like { position: absolute; right: calc(28px + var(--safe-right)); top: calc(var(--masthead-top) + var(--safe-top)); z-index: 5; pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.vinyl-like.is-shown { opacity: 1; visibility: visible; }
+@media (max-width: 650px) { .vinyl-like { right: calc(10px + var(--safe-right)); top: calc(var(--masthead-top) + var(--safe-top)); } }

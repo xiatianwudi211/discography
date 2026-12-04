@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ONE OK ROCK · 黑胶播放器</title>
+<meta name="description" content="在模拟黑胶唱机上聆听 ONE OK ROCK：音乐被刻入沟槽，由模拟唱针读取。">
+<script>
+// Embedded in Discography (?embed): keep the deck and its controls, but hide the app's own header
+// and footer so the gallery's masthead, caption and corner buttons stay in front.
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+</script>
+<script>
+// Start downloading and decoding the opening record now, before any module has even been requested.
+(function () {
+  // The only record on this deck: the ONE OK ROCK side cut into assets/oor/.
+  var id = 'oor', dir = 'assets/' + id + '/', b = window.__boot = { id: id, dir: dir, got: 0, total: 0 };
+  b.man = fetch(dir + 'record.json').then(function (r) { if (!r.ok) throw new Error('no precompiled record'); return r.json(); });
+  b.vis = fetch(dir + 'record.vis').then(function (r) { if (!r.ok) throw new Error('no precompiled record'); return r.arrayBuffer(); });
+  b.audio = fetch(dir + 'record.flac').then(function (r) {
+    if (!r.ok) throw new Error('no precompiled record');
+    b.total = +r.headers.get('content-length') || 0;
+    if (!r.body) return r.arrayBuffer();
+    var reader = r.body.getReader(), chunks = [];
+    return (function pump() {
+      return reader.read().then(function (x) { if (x.done) return new Blob(chunks).arrayBuffer(); chunks.push(x.value); b.got += x.value.length; return pump(); });
+    })();
+  }).then(function (buf) { return new OfflineAudioContext(2, 1, 48000).decodeAudioData(buf); });
+  b.man.catch(function () {}); b.vis.catch(function () {}); b.audio.catch(function () {});
+  // Progress bar. window.__load is whatever is loading right now: { got, total, done }. It is driven from
+  // here so it moves before the modules have loaded; it only appears if a load takes more than 300 ms.
+  b.t0 = performance.now(); window.__load = b;
+  var root = document.documentElement;
+  (function frame() {
+    var h = window.__load, el = document.getElementById('loader');
+    if (el) {
+      if (h && !h.done) {
+        var now = performance.now(); if (!h.t0) h.t0 = now;
+        if (now - h.t0 > 300) root.classList.add('loading');
+        var frac = h.total > 0 ? Math.min(1, h.got / h.total) : 0, moving = frac > 0 && frac < 1;
+        el.classList.toggle('wait', !moving);
+        document.getElementById('loader-fill').style.width = (frac * 100) + '%';
+        document.getElementById('loader-pct').textContent = moving ? Math.round(frac * 100) + '%' : '';
+      } else root.classList.remove('loading');
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+<link rel="modulepreload" href="src/main.js"><link rel="modulepreload" href="src/render.js"><link rel="modulepreload" href="src/gl-util.js">
+<link rel="modulepreload" href="src/shaders.js"><link rel="modulepreload" href="src/dsp.js"><link rel="modulepreload" href="src/geometry.js">
+<link rel="modulepreload" href="src/records.js"><link rel="modulepreload" href="src/label.js"><link rel="modulepreload" href="src/press.js">
+<link rel="modulepreload" href="src/worklet.js"><link rel="modulepreload" href="src/engine.js"><link rel="modulepreload" href="src/engine-core.js"><link rel="modulepreload" href="src/groove.js">
+<style>
+  :root { --fg: #e8e4dd; --soft: #c4c0b9; --dim: #85817a; --line: rgba(255,255,255,.1); --panel: rgba(12,12,13,.78); --acc: #ffb454; --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #030304; color: var(--fg); font: 12px/1.45 ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity .55s ease-out; }
+  .ready #gl { opacity: 1; }
+  /* progress bar for whatever record is loading (driven by the inline script in <head>) */
+  #loader { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px 10px; border-radius: 10px; opacity: 0; transition: opacity .25s; pointer-events: none; color: var(--dim); font: 10px var(--mono); }
+  .loading #loader { opacity: 1; }
+  .ready #loader { background: rgba(8,8,9,.72); backdrop-filter: blur(10px); }   /* over the deck, when changing records */
+  #loader .bar { width: 150px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.13); overflow: hidden; }
+  #loader-fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--soft); }
+  #loader.wait #loader-fill { width: 34% !important; animation: slide 1.05s ease-in-out infinite; }   /* size unknown, or finishing up */
+  @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(305%); } }
+  #loader-pct { min-height: 12px; }
+  .og, .og body { background: #000; }
+  .og body > :not(#gl) { display: none !important; }      /* ?og: only the render, for the share image */
+  /* ?embed: only the deck and its playback remain. The engine still reads the hidden elements,
+     so they stay in the DOM, but the shelf, controls, HUD, info and credits are all gone. */
+  .embed #teaser, .embed #credit, .embed #foot, .embed #toggles,
+  .embed #hud, .embed #ctl, .embed #shelf, .embed #more { display: none !important; }
+  /* Embedded in Discography: the deck floats on the page's blue-gold ASCII field, so neither the
+     document nor the vignette may paint an opaque dark ground over it. */
+  .embed, .embed body { background: transparent !important; }
+  #vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(0,0,0,.6) 100%); }
+  .embed #vig { background: radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(2,3,12,.32) 100%) !important; }
+  .embed #power { background: rgba(3,6,24,.14) !important; }
+
+  #teaser { position: fixed; top: 16px; left: 18px; max-width: 290px; z-index: 6; }
+  #teaser p { margin: 0; color: var(--dim); }
+  .link { all: unset; cursor: pointer; color: var(--fg); border-bottom: 1px solid rgba(255,255,255,.3); }
+  .link:hover { border-color: var(--fg); }
+  #toggles { position: fixed; top: 12px; right: 14px; display: flex; gap: 2px; z-index: 6; }
+  #toggles button { all: unset; cursor: pointer; padding: 5px 10px; border-radius: 999px; color: var(--dim); }
+  #toggles button:hover { color: var(--fg); }
+  #toggles button[hidden] { display: none; }
+  #credit { position: fixed; right: 24px; bottom: 13px; z-index: 6; display: flex; gap: 20px; align-items: baseline; color: var(--dim); }   /* same size and spacing as the top-right labels */
+  #credit a { color: inherit; text-decoration: none; }
+  #credit a:hover, #t-reset:hover { color: var(--fg); }
+  #t-reset { all: unset; cursor: pointer; }
+  #t-reset[hidden] { display: none; }
+  #toggles button[aria-pressed=true] { color: var(--fg); background: rgba(255,255,255,.09); }
+  #foot { position: fixed; left: 18px; bottom: 14px; display: flex; gap: 14px; color: var(--dim); font-variant-numeric: tabular-nums; pointer-events: none; }
+  /* Records toggle doubles as "now playing": level bars that move while a track plays, the title, the time */
+  #toggles #t-records { display: inline-flex; align-items: center; gap: 8px; max-width: 360px; }
+  #now-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #now-time { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #now-time:empty { display: none; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; flex: none; }
+  .eq i { width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(.25); transform-origin: bottom; transition: transform .4s; }
+  #t-records.playing .eq { color: var(--acc); }
+  #t-records.playing .eq i { animation: eq .9s ease-in-out infinite alternate; }
+  #t-records.playing .eq i:nth-child(2) { animation-duration: 1.15s; animation-delay: -.5s; }
+  #t-records.playing .eq i:nth-child(3) { animation-duration: .7s; animation-delay: -.2s; }
+  #t-records.playing .eq i:nth-child(4) { animation-duration: 1s; animation-delay: -.8s; }
+  @keyframes eq { 0% { transform: scaleY(.2); } 45% { transform: scaleY(1); } 100% { transform: scaleY(.45); } }
+  @media (prefers-reduced-motion: reduce) { #t-records.playing .eq i { animation: none; transform: scaleY(.7); } }
+
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(16px); padding: 14px; z-index: 4; }
+  #ctl { top: 46px; right: 14px; width: 236px; max-height: calc(100% - 86px); overflow: auto; }
+  #hud { left: 16px; bottom: 40px; width: 292px; padding: 10px; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  #hud.on { opacity: 1; }   /* only while the needle is on the record */
+  h2 { font-size: 10px; margin: 14px 0 6px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  h2:first-child { margin-top: 0; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 5px 0; }
+  .row label { flex: 0 0 76px; color: var(--dim); }
+  .row output { flex: 0 0 34px; text-align: right; font: 11px var(--mono); color: var(--soft); }
+  input[type=range] { flex: 1; min-width: 0; accent-color: var(--acc); height: 14px; }
+  #ctl button, select, .file { font: inherit; color: var(--fg); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; cursor: pointer; flex: 1; text-align: center; }
+  #ctl button:hover, .file:hover { background: rgba(255,255,255,.12); }
+  #ctl button.on { background: var(--acc); color: #1a1206; border-color: transparent; }
+  #shelf { top: 46px; right: 14px; width: 268px; max-height: calc(100% - 62px); overflow: auto; padding: 8px; }
+  #shelf button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+  #shelf button:hover, #shelf button:focus-visible { background: rgba(255,255,255,.07); }
+  #shelf button b { font-weight: 400; } #shelf button span { color: var(--dim); white-space: nowrap; }
+  #shelf button[aria-current=true] b { color: var(--acc); }
+  #shelf p { margin: 8px 8px 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--dim); font-size: 11px; }
+  #shelf a { color: var(--soft); }
+  #scope { width: 100%; height: 62px; display: block; border-radius: 6px; }
+  #stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 12px; margin-top: 8px; font: 10px/1.4 var(--mono); }
+  #stats span { color: var(--dim); } #stats b { font-weight: 400; float: right; color: var(--soft); }
+
+  /* only the pill takes clicks: the scene under the overlay can be dragged and zoomed, and tapping it also powers on */
+  #power { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.28); z-index: 5; opacity: 0; pointer-events: none; transition: opacity .4s ease-out .25s; }
+  .ready #power { opacity: 1; }
+  .ready #power span { pointer-events: auto; cursor: pointer; }
+  .ready #power.busy span { cursor: progress; }
+  #power.busy span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px; vertical-align: -1px; border: 1.5px solid rgba(255,255,255,.22); border-top-color: var(--fg); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #power span { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); backdrop-filter: blur(10px); letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+
+  dialog { background: rgba(15,15,16,.97); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 28px 30px 22px; max-width: 540px; width: calc(100% - 40px); max-height: calc(100% - 40px); overflow: auto; font-size: 13px; line-height: 1.58; }
+  dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+  dialog h3 { font-size: 18px; margin: 0 0 14px; font-weight: 600; letter-spacing: -.01em; }
+  dialog p, dialog ul { margin: 0 0 12px; color: var(--soft); }
+  dialog ul { padding-left: 18px; } dialog li { margin: 5px 0; }
+  dialog .fine { color: var(--dim); font-size: 12px; }
+  dialog strong { color: var(--fg); font-weight: 600; }
+  dialog a { color: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 2px; }
+  dialog a:hover { color: var(--fg); text-decoration-color: var(--fg); }
+  dialog code { font: 11.5px var(--mono); color: var(--fg); }
+  dialog form { margin: 18px 0 0; text-align: right; }
+  dialog form button { font: inherit; color: var(--fg); background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  @media (max-width: 900px) { #teaser { max-width: 210px; } }
+  @media (max-width: 640px) {                      /* phones: track line on its own row above the credits */
+    #teaser { max-width: calc(100% - 36px); top: calc(14px + env(safe-area-inset-top)); }
+    #toggles { top: calc(52px + env(safe-area-inset-top)); }   /* own row under the teaser: room for what's playing */
+    #credit { bottom: calc(12px + env(safe-area-inset-bottom)); }
+    #foot { right: 18px; bottom: calc(32px + env(safe-area-inset-bottom)); }
+    #toggles #t-records { max-width: calc(100vw - 120px); }
+    #hud { width: min(272px, calc(100% - 32px)); padding: 7px; bottom: calc(56px + env(safe-area-inset-bottom)); }
+    #scope { height: 40px; }
+    #stats { font-size: 9px; gap: 0 10px; margin-top: 5px; }
+    #ctl, #shelf { width: min(236px, calc(100% - 28px)); top: calc(88px + env(safe-area-inset-top)); max-height: calc(100% - 164px); }
+    #ctl { padding: 9px 10px; font-size: 11px; }          /* compact: leave most of the deck visible */
+    #ctl h2 { margin: 9px 0 3px; font-size: 9px; }
+    #ctl .row { margin: 3px 0; gap: 5px; }
+    #ctl .row label { flex-basis: 62px; }
+    #ctl .row output { flex-basis: 30px; font-size: 10px; }
+    #ctl button, #ctl select, #ctl .file { padding: 3px 6px; border-radius: 6px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vig"></div>
+<div id="loader" class="wait"><div class="bar"><i id="loader-fill"></i></div><span id="loader-pct"></span></div>
+
+<header id="teaser">
+  <p>从沟槽到声音的黑胶唱机物理模拟。<button class="link" id="b-more">了解更多</button></p>
+</header>
+
+<nav id="toggles">
+  <button id="t-records" aria-pressed="false" title="唱片"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-title">唱片</span><span id="now-time"></span></button>
+  <button id="t-ctl" aria-pressed="false">控制</button>
+</nav>
+
+<div id="credit"><button id="t-reset" hidden>重置视角</button><span>ONE OK ROCK</span></div>
+<div id="foot"><span id="status"></span></div>
+
+<section id="hud" class="panel">
+  <canvas id="scope" width="540" height="124" title="唱针下方经过的沟槽壁"></canvas>
+  <div id="stats">
+    <div><span>转速</span><b id="s-rpm">-</b></div><div><span>沟槽速度</span><b id="s-vg">-</b></div>
+    <div><span>半径</span><b id="s-r">-</b></div><div><span>循迹误差</span><b id="s-err">-</b></div>
+    <div><span>左沟壁</span><b id="s-nl">-</b></div><div><span>右沟壁</span><b id="s-nr">-</b></div>
+    <div><span>失跟踪</span><b id="s-loss">-</b></div><div><span>唱针高度</span><b id="s-z">-</b></div>
+    <div><span>悬臂</span><b id="s-xi">-</b></div><div><span>DSP 负载</span><b id="s-load">-</b></div>
+  </div>
+</section>
+
+<section id="ctl" class="panel" hidden>
+  <div class="row"><button id="b-start">启动</button><button id="b-cue">选曲</button></div>
+  <div class="row"><button data-rpm="33.3333" class="on">33</button><button data-rpm="45">45</button><button data-rpm="78.26">78</button></div>
+  <div class="row"><label>音量</label><input id="p-volume" type="range" min="0" max="1" step="0.01" value="1"><output></output></div>
+
+  <h2>唱头</h2>
+  <div class="row"><select id="p-stylus"><option value="elliptical">椭圆形 0.3 × 0.7 密耳</option><option value="conical">圆锥形 0.7 密耳</option><option value="microline">微线形</option></select></div>
+  <div class="row"><label>循迹力（克）</label><input id="p-vtf" type="range" min="0.2" max="4" step="0.05" value="1.8"><output></output></div>
+  <div class="row"><label>抗滑</label><input id="p-antiskate" type="range" min="0" max="4" step="0.05" value="1.8"><output></output></div>
+  <div class="row"><label>工频干扰</label><input id="p-hum" type="range" min="0" max="3" step="0.05" value="0"><output></output></div>
+
+  <h2>本次压片</h2>
+  <div class="row"><label>表面</label><input id="c-noise" type="range" min="0" max="4" step="0.05" value="1"><output></output></div>
+  <div class="row"><label>灰尘</label><input id="c-dust" type="range" min="0" max="3" step="0.05" value="0.25"><output></output></div>
+  <div class="row"><label>划痕</label><input id="c-scratches" type="range" min="0" max="2" step="0.05" value="0.2"><output></output></div>
+  <div class="row"><label>翘曲（毫米）</label><input id="c-warp" type="range" min="0" max="2" step="0.05" value="0.3"><output></output></div>
+  <div class="row"><label>偏心</label><input id="c-offCenter" type="range" min="0" max="1.5" step="0.05" value="0.15"><output></output></div>
+  <div class="row"><button id="b-press">重新压片</button><label class="file" for="f-audio">刻录音频</label><input id="f-audio" type="file" accept="audio/*" multiple hidden></div>
+  <div class="row"><button id="b-bump">轻敲桌面</button></div>
+</section>
+
+<section id="shelf" class="panel" hidden></section>
+
+<dialog id="more">
+  <h3>从沟槽开始模拟的黑胶唱机</h3>
+  <p>这里不是直接播放音频文件，而是先把音乐刻进螺旋沟槽，再由模拟唱针、悬臂、唱臂和唱头读取。你听到的是这些运动在唱头中产生的电压，经过 RIAA 均衡后的声音。</p>
+  <p>这是一套黑胶唱机机械结构的<em>物理模拟</em>，只是它恰好会播放声音。整个过程分为四步。</p>
+  <p><strong>1. 刻录。</strong> 刻录机把音频转换为 33⅓ 转立体声沟槽的两侧壁，每侧包含 <span id="d-points">数百万个</span> 点：包含 RIAA 预加重、限幅和可变螺距，使一面唱片能容纳在 12 英寸唱片中。</p>
+  <p><strong>2. 压片。</strong> 压片厂直接改变几何结构，包括沟壁粗糙度、灰尘、划痕、翘曲、偏心孔和沟槽回声。这些都不是音频特效；相同的唱片每次都会以相同方式压片。</p>
+  <p><strong>3. 播放。</strong> 引擎运行在音频线程上，让重量约三分之一毫克、安装在弹性悬臂末端的唱针，每秒抵住两侧沟壁 <span id="d-rate">数十万次</span>，再把运动转换为动磁唱头的电压。</p>
+  <p><strong>4. 绘制。</strong> 唱机使用 WebGL2，直接根据刻录数据绘制唱片，包括真实螺旋和每圈调制强度带来的光影。角落的小视图就是唱针下方经过的沟槽壁。</p>
+  <p><strong>程序化真实瑕疵。</strong></p>
+  <ul>
+    <li>底噪和爆点来自沟壁粗糙度与灰尘；唱针每圈经过划痕一次，所以每圈响一次。</li>
+    <li>越靠近中心标签，沟槽移动越慢，唱针无法跟随高频起伏，因此高音逐渐变暗。</li>
+    <li>孔位偏心会造成音高波动；转盘惯性使启动和停止时的音高发生变化。</li>
+    <li>循迹力过小时唱针会离开沟壁，轻敲桌面还会造成跳针。</li>
+  </ul>
+  <p>可以在任意位置落针，或拖动唱片模拟刮擦；拖动空白处旋转视角，滚动缩放唱针。在控制面板中可以更换唱针、降低循迹力、压制更脏的唱片或刻录自己的音频。</p>
+  <p class="fine">沟壁粗糙度、轴承嗡鸣和电机抖动由手工设定。未模拟的内容包括唱针倾斜角和唱片磨损。</p>
+  <form method="dialog"><button>关闭</button></form>
+</dialog>
+
+<div id="power"><span id="power-msg">点击播放 ONE OK ROCK</span></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "vinyl",
+  "private": true,
+  "description": "ONE OK ROCK record player embedded in Discography",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lathe": "node lathe.mjs all",
+    "test": "node test/basic.mjs && node test/response.mjs && node test/noise.mjs && node test/scenario.mjs",
+    "bench": "node test/bench.mjs"
+  }
+}

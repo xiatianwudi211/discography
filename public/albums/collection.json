@@ -1,0 +1,931 @@
+{
+  "name": "ONE OK ROCK Discography",
+  "theme": {
+    "background": "#050817",
+    "backgroundCenter": "#111d4d",
+    "backgroundEdge": "#02030a",
+    "ink": "#f8f3e6"
+  },
+  "albums": [
+    {
+      "id": "zeitakubyou",
+      "title": "Zeitakubyou",
+      "year": "2007",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#0b0b0c",
+      "accent": "#777777",
+      "motif": "sun",
+      "appleMusic": 1838917530,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "内秘心書",
+          "length": 229,
+          "apple": 1838917531
+        },
+        {
+          "title": "Borderline",
+          "length": 222,
+          "apple": 1838917532
+        },
+        {
+          "title": "( you can do ) everything",
+          "length": 218,
+          "apple": 1838917533
+        },
+        {
+          "title": "夜にしか咲かない満月",
+          "length": 240,
+          "apple": 1838917534
+        },
+        {
+          "title": "努努-ゆめゆめ-",
+          "length": 196,
+          "apple": 1838917535
+        },
+        {
+          "title": "カゲロウ",
+          "length": 248,
+          "apple": 1838917536
+        },
+        {
+          "title": "Lujo",
+          "length": 248,
+          "apple": 1838917537
+        },
+        {
+          "title": "ケムリ",
+          "length": 263,
+          "apple": 1838917749
+        },
+        {
+          "title": "欲望に満ちた青年団",
+          "length": 202,
+          "apple": 1838917750
+        },
+        {
+          "title": "エトセトラ",
+          "length": 274,
+          "apple": 1838917752
+        },
+        {
+          "title": "A new one for all, All for the new one",
+          "length": 286,
+          "apple": 1838917754
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "kanjou-effect",
+      "title": "Kanjou Effect",
+      "year": "2008",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#8f8f90",
+      "accent": "#fbfbfb",
+      "motif": "waves",
+      "appleMusic": 1838917756,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "恋ノアイボウ心ノクピド",
+          "length": 173,
+          "apple": 1838917762
+        },
+        {
+          "title": "どっぺるゲンガー",
+          "length": 220,
+          "apple": 1838917764
+        },
+        {
+          "title": "皆無",
+          "length": 220,
+          "apple": 1838917766
+        },
+        {
+          "title": "20 years old",
+          "length": 233,
+          "apple": 1838917767
+        },
+        {
+          "title": "Living Dolls",
+          "length": 240,
+          "apple": 1838917768
+        },
+        {
+          "title": "Break My Strings",
+          "length": 248,
+          "apple": 1838917769
+        },
+        {
+          "title": "存在証明",
+          "length": 193,
+          "apple": 1838917770
+        },
+        {
+          "title": "CONVINCING",
+          "length": 221,
+          "apple": 1838917771
+        },
+        {
+          "title": "My sweet baby",
+          "length": 295,
+          "apple": 1838917772
+        },
+        {
+          "title": "Reflection",
+          "length": 218,
+          "apple": 1838917773
+        },
+        {
+          "title": "Viva Violent Fellow～美しきモッシュピット～",
+          "length": 216,
+          "apple": 1838917774
+        },
+        {
+          "title": "JUST",
+          "length": 674,
+          "apple": 1838917775
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "niche-syndrome",
+      "title": "Niche Syndrome",
+      "year": "2010",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#8f8f90",
+      "accent": "#fbfbfb",
+      "motif": "arches",
+      "appleMusic": 1838917127,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Introduction",
+          "length": 60,
+          "apple": 1838917129
+        },
+        {
+          "title": "Never Let This Go",
+          "length": 258,
+          "apple": 1838917130
+        },
+        {
+          "title": "完全感覚Dreamer",
+          "length": 252,
+          "apple": 1838917131
+        },
+        {
+          "title": "混雑コミュニケーション",
+          "length": 199,
+          "apple": 1838917132
+        },
+        {
+          "title": "Yes I am",
+          "length": 217,
+          "apple": 1838917134
+        },
+        {
+          "title": "Shake it down",
+          "length": 194,
+          "apple": 1838917135
+        },
+        {
+          "title": "じぶんROCK",
+          "length": 227,
+          "apple": 1838917136
+        },
+        {
+          "title": "Liar",
+          "length": 217,
+          "apple": 1838917138
+        },
+        {
+          "title": "Wherever you are",
+          "length": 296,
+          "apple": 1838917139
+        },
+        {
+          "title": "Riot!!!",
+          "length": 256,
+          "apple": 1838917140
+        },
+        {
+          "title": "アダルトスーツ",
+          "length": 252,
+          "apple": 1838917141
+        },
+        {
+          "title": "未完成交響曲",
+          "length": 208,
+          "apple": 1838917142
+        },
+        {
+          "title": "Nobody's Home",
+          "length": 257,
+          "apple": 1838917143
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "zankyo-reference",
+      "title": "Zankyo Reference",
+      "year": "2011",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#864014",
+      "accent": "#f2ac80",
+      "motif": "rings",
+      "appleMusic": 1838917940,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Coda",
+          "length": 50,
+          "apple": 1838917941
+        },
+        {
+          "title": "LOST AND FOUND",
+          "length": 183,
+          "apple": 1838917942
+        },
+        {
+          "title": "アンサイズニア",
+          "length": 220,
+          "apple": 1838917944
+        },
+        {
+          "title": "NO SCARED",
+          "length": 219,
+          "apple": 1838917945
+        },
+        {
+          "title": "C.h.a.o.s.m.y.t.h.",
+          "length": 318,
+          "apple": 1838917947
+        },
+        {
+          "title": "Mr.現代Speaker",
+          "length": 234,
+          "apple": 1838917948
+        },
+        {
+          "title": "世間知らずの宇宙飛行士",
+          "length": 212,
+          "apple": 1838917950
+        },
+        {
+          "title": "Re:make",
+          "length": 204,
+          "apple": 1838917952
+        },
+        {
+          "title": "Pierce",
+          "length": 265,
+          "apple": 1838917956
+        },
+        {
+          "title": "Let's take it someday",
+          "length": 221,
+          "apple": 1838918168
+        },
+        {
+          "title": "キミシダイ列車",
+          "length": 255,
+          "apple": 1838918171
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "jinsei-x-boku",
+      "title": "Jinsei x Boku =",
+      "year": "2013",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#0b0b0c",
+      "accent": "#777777",
+      "motif": "lines",
+      "appleMusic": 1838917460,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Introduction～Where idiot should go～",
+          "length": 72,
+          "apple": 1838917466
+        },
+        {
+          "title": "Ending Story??",
+          "length": 255,
+          "apple": 1838917470
+        },
+        {
+          "title": "ONION!",
+          "length": 198,
+          "apple": 1838917471
+        },
+        {
+          "title": "The Beginning",
+          "length": 293,
+          "apple": 1838917472
+        },
+        {
+          "title": "Clock Strikes",
+          "length": 235,
+          "apple": 1838917473
+        },
+        {
+          "title": "Be the light",
+          "length": 339,
+          "apple": 1838917474
+        },
+        {
+          "title": "Nothing Helps",
+          "length": 286,
+          "apple": 1838917475
+        },
+        {
+          "title": "Juvenile",
+          "length": 239,
+          "apple": 1838917476
+        },
+        {
+          "title": "All Mine",
+          "length": 276,
+          "apple": 1838917477
+        },
+        {
+          "title": "Smiling down",
+          "length": 265,
+          "apple": 1838917808
+        },
+        {
+          "title": "Deeper Deeper",
+          "length": 216,
+          "apple": 1838917810
+        },
+        {
+          "title": "69",
+          "length": 277,
+          "apple": 1838917811
+        },
+        {
+          "title": "the same as…",
+          "length": 277,
+          "apple": 1838917812
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "35xxxv-deluxe-edition",
+      "title": "35xxxv (Deluxe Edition)",
+      "year": "2015",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#0b0b0c",
+      "accent": "#777777",
+      "motif": "sun",
+      "appleMusic": 1015748928,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "3xxxv5",
+          "length": 100,
+          "apple": 1015748932
+        },
+        {
+          "title": "Take Me To the Top",
+          "length": 196,
+          "apple": 1015748933
+        },
+        {
+          "title": "Cry Out",
+          "length": 228,
+          "apple": 1015748934
+        },
+        {
+          "title": "Suddenly",
+          "length": 183,
+          "apple": 1015748935
+        },
+        {
+          "title": "Mighty Long Fall",
+          "length": 243,
+          "apple": 1015748936
+        },
+        {
+          "title": "Heartache",
+          "length": 265,
+          "apple": 1015748937
+        },
+        {
+          "title": "Memories",
+          "length": 200,
+          "apple": 1015748938
+        },
+        {
+          "title": "Decision (feat. Tyler Carter)",
+          "length": 225,
+          "apple": 1015748943
+        },
+        {
+          "title": "Paper Planes (feat. Kellin)",
+          "length": 200,
+          "apple": 1015749155
+        },
+        {
+          "title": "Good Goodbye",
+          "length": 224,
+          "apple": 1015749158
+        },
+        {
+          "title": "One By One",
+          "length": 218,
+          "apple": 1015749159
+        },
+        {
+          "title": "Stuck In the Middle",
+          "length": 212,
+          "apple": 1015749160
+        },
+        {
+          "title": "Fight the Night",
+          "length": 256,
+          "apple": 1015749161
+        },
+        {
+          "title": "Last Dance",
+          "length": 230,
+          "apple": 1015749162
+        },
+        {
+          "title": "The Way Back",
+          "length": 183,
+          "apple": 1015749163
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "ambitions",
+      "title": "Ambitions",
+      "year": "2017",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#8f861d",
+      "accent": "#fbf289",
+      "motif": "waves",
+      "appleMusic": 1176157333,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Ambitions (Introduction)",
+          "length": 84,
+          "apple": 1176157422
+        },
+        {
+          "title": "Bombs Away",
+          "length": 264,
+          "apple": 1176157425
+        },
+        {
+          "title": "Taking Off",
+          "length": 218,
+          "apple": 1176157426
+        },
+        {
+          "title": "We Are",
+          "length": 255,
+          "apple": 1176157429
+        },
+        {
+          "title": "Jaded (feat. Alex Gaskarth)",
+          "length": 217,
+          "apple": 1176157539
+        },
+        {
+          "title": "Hard to Love",
+          "length": 196,
+          "apple": 1176157540
+        },
+        {
+          "title": "Bedroom Warfare",
+          "length": 202,
+          "apple": 1176157572
+        },
+        {
+          "title": "American Girls",
+          "length": 169,
+          "apple": 1176157574
+        },
+        {
+          "title": "I Was King",
+          "length": 239,
+          "apple": 1176157575
+        },
+        {
+          "title": "Listen",
+          "length": 219,
+          "apple": 1176157579
+        },
+        {
+          "title": "One Way Ticket",
+          "length": 217,
+          "apple": 1176157580
+        },
+        {
+          "title": "Bon Voyage",
+          "length": 246,
+          "apple": 1176157582
+        },
+        {
+          "title": "Start Again",
+          "length": 194,
+          "apple": 1176157728
+        },
+        {
+          "title": "Take What You Want (feat. 5 Seconds of Summer)",
+          "length": 243,
+          "apple": 1176157730
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "eye-of-the-storm",
+      "title": "Eye of the Storm",
+      "year": "2019",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#8f8f90",
+      "accent": "#fbfbfb",
+      "motif": "arches",
+      "appleMusic": 1441817576,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Eye Of The Storm",
+          "length": 183,
+          "apple": 1441817577
+        },
+        {
+          "title": "Stand Out Fit In",
+          "length": 215,
+          "apple": 1441817578
+        },
+        {
+          "title": "Head High",
+          "length": 207,
+          "apple": 1441817579
+        },
+        {
+          "title": "Grow Old Die Young",
+          "length": 207,
+          "apple": 1441817580
+        },
+        {
+          "title": "Push Back",
+          "length": 210,
+          "apple": 1441817581
+        },
+        {
+          "title": "Wasted Nights",
+          "length": 225,
+          "apple": 1441817582
+        },
+        {
+          "title": "Change",
+          "length": 177,
+          "apple": 1441817583
+        },
+        {
+          "title": "Letting Go",
+          "length": 200,
+          "apple": 1441817584
+        },
+        {
+          "title": "Worst In Me",
+          "length": 190,
+          "apple": 1441817585
+        },
+        {
+          "title": "In The Stars (feat. Kiiara)",
+          "length": 204,
+          "apple": 1441817586
+        },
+        {
+          "title": "Giants",
+          "length": 165,
+          "apple": 1441817587
+        },
+        {
+          "title": "Unforgettable",
+          "length": 196,
+          "apple": 1441817588
+        },
+        {
+          "title": "The Last Time",
+          "length": 170,
+          "apple": 1441817589
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "luxury-disease",
+      "title": "Luxury Disease",
+      "year": "2022",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#1c1c1d",
+      "accent": "#898989",
+      "motif": "rings",
+      "appleMusic": 1631269650,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "Save Yourself",
+          "length": 198,
+          "apple": 1631270111
+        },
+        {
+          "title": "Neon",
+          "length": 185,
+          "apple": 1631270112
+        },
+        {
+          "title": "Vandalize",
+          "length": 195,
+          "apple": 1631270113
+        },
+        {
+          "title": "When They Turn the Lights On",
+          "length": 207,
+          "apple": 1631270116
+        },
+        {
+          "title": "Let Me Let You Go",
+          "length": 180,
+          "apple": 1631270121
+        },
+        {
+          "title": "So Far Gone",
+          "length": 215,
+          "apple": 1631270122
+        },
+        {
+          "title": "Prove",
+          "length": 227,
+          "apple": 1631270125
+        },
+        {
+          "title": "Mad World",
+          "length": 182,
+          "apple": 1631270129
+        },
+        {
+          "title": "Free Them (feat. Teddy Swims)",
+          "length": 193,
+          "apple": 1631270130
+        },
+        {
+          "title": "Renegades",
+          "length": 245,
+          "apple": 1631270133
+        },
+        {
+          "title": "Outta Sight",
+          "length": 202,
+          "apple": 1631270617
+        },
+        {
+          "title": "Your Tears Are Mine",
+          "length": 256,
+          "apple": 1631270618
+        },
+        {
+          "title": "Wonder",
+          "length": 227,
+          "apple": 1631270619
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    },
+    {
+      "id": "detox",
+      "title": "DETOX",
+      "year": "2025",
+      "kind": "Studio album",
+      "cover": "cover.avif",
+      "coverSmall": "cover-small.avif",
+      "disc": "disc.avif",
+      "discSmall": "disc-small.avif",
+      "back": "back.avif",
+      "bookletBack": "booklet-back.avif",
+      "bookletScans": [
+        "booklet/02.avif",
+        "booklet/03.avif",
+        "booklet/04.avif",
+        "booklet/05.avif",
+        "booklet/06.avif"
+      ],
+      "bookletPageCount": 12,
+      "bookletFit": "contain",
+      "color": "#0b0b0c",
+      "accent": "#777777",
+      "motif": "lines",
+      "appleMusic": 1783002933,
+      "appleMusicCountry": "us",
+      "tracks": [
+        {
+          "title": "NASTY",
+          "length": 204,
+          "apple": 1783002934
+        },
+        {
+          "title": "Dystopia",
+          "length": 190,
+          "apple": 1783002936
+        },
+        {
+          "title": "Tropical Therapy",
+          "length": 209,
+          "apple": 1783002939
+        },
+        {
+          "title": "Delusion:All",
+          "length": 185,
+          "apple": 1783002941
+        },
+        {
+          "title": "Party's Over",
+          "length": 178,
+          "apple": 1783003024
+        },
+        {
+          "title": "Puppets Can't Control  You",
+          "length": 194,
+          "apple": 1783003027
+        },
+        {
+          "title": "Tiny Pieces",
+          "length": 214,
+          "apple": 1783003028
+        },
+        {
+          "title": "This Can't Be Us",
+          "length": 258,
+          "apple": 1783003032
+        },
+        {
+          "title": "+Matter",
+          "length": 233,
+          "apple": 1783003034
+        },
+        {
+          "title": "C.U.R.I.O.S.I.T.Y. (feat. CHICO CARLITO and Paledusk)",
+          "length": 189,
+          "apple": 1783003036
+        },
+        {
+          "title": "The Pilot </3",
+          "length": 232,
+          "apple": 1783003341
+        }
+      ],
+      "artist": "ONE OK ROCK"
+    }
+  ]
+}

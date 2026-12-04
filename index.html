@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: on iPhones the page runs under Safari's bars, which then take its colour
+         (style.css keeps the controls clear of the screen's safe areas). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- The type and the album list, fetched at once rather than after the script has run. The build
+         adds a preload for each album's startup artwork here too (vite.config.ts). -->
+    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/albums/collection.json" as="fetch" crossorigin />
+    <link rel="preload" href="/oor-logo.png" as="image" />
+    <meta name="theme-color" content="#ebe3d4" />
+    <meta name="description" content="以可翻转、可打开的实体 CD 形式浏览 ONE OK ROCK 的唱片目录。" />
+    <title>ONE OK ROCK — 唱片目录</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
